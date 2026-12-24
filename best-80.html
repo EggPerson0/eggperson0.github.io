@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Best 80">
+<meta name="theme-color" content="#dfe5e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10181d" media="(prefers-color-scheme: dark)">
+<title>Best 80</title>
+<style>
+:root{--bg:#dfe5e8;--paper:#f8fafb;--ink:#12212b;--soft:#4c5f6b;--line:#c2cdd3;--a:#0a6a80;--b:#b02a5b;--on:#fff;--a-tint:#d3e8ed;--b-tint:#f5dbe5;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10181d;--paper:#1a252c;--ink:#e8eff2;--soft:#a0b1bb;--line:#33434d;--a:#62c6da;--b:#f388a8;--on:#10181d;--a-tint:#173a44;--b-tint:#472632}}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100dvh}
+main{max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column;gap:16px}
+h1,h2,.disp{font-family:"Avenir Next Condensed","Arial Narrow","Roboto Condensed",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:42px}h2{font-size:28px}
+p{color:var(--soft)}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.btn{min-height:50px;border-radius:12px;border:1.5px solid var(--ink);background:none;padding:0 18px;font-weight:600;width:100%}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:active:not(:disabled){transform:scale(.985)}
+.link{background:none;border:0;padding:0 4px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.link:disabled{opacity:.4}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.panel{background:var(--paper);border-radius:14px;padding:14px}
+textarea,input,select{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+textarea{height:150px;resize:vertical;display:block}
+select{min-height:46px;padding:0 10px}
+label{font-weight:600;display:block;margin-bottom:6px}
+.note{scroll-margin-top:16px;border-left:4px solid var(--b);background:var(--paper);padding:12px 14px;border-radius:0 12px 12px 0;color:var(--ink)}
+details summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+details summary::after{content:"+";margin-left:auto;font-size:22px}
+details[open] summary::after{content:"–"}
+details ol{padding-left:22px;margin-bottom:12px;color:var(--soft)}
+details h3{font-size:16px;margin:8px 0 4px}
+.stick{position:sticky;bottom:0;margin:auto -16px 0;padding:12px 16px calc(4px + env(safe-area-inset-bottom));background:var(--bg)}
+/* song rows */
+ul.songs{list-style:none;padding:0}
+.songs li{display:flex;gap:12px;align-items:center;min-height:60px;border-bottom:1px solid var(--line);padding:7px 0}
+.art{width:44px;height:44px;border-radius:6px;object-fit:cover;background:var(--line);flex:none}
+.grow{flex:1;min-width:0}
+.t,.s{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t{font-weight:600;color:var(--ink)}.s{font-size:14px;color:var(--soft)}
+a.grow{text-decoration:none}
+.num{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;flex:none}
+.warn{color:var(--b)}
+.ico{width:44px;height:44px;border:0;background:none;flex:none;font-size:20px;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0}
+.seg legend{font-weight:600;margin-bottom:6px}
+.seg label{margin:0;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%}
+.seg span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;background:var(--paper)}
+.seg small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.seg input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--a);outline-offset:2px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);width:0}
+/* battle */
+#battle{height:100dvh;min-height:480px;gap:10px}
+.card{flex:1;min-height:0;position:relative;border-radius:18px;background:var(--paper);overflow:hidden;border:3px solid transparent;transition:opacity .2s,transform .2s,border-color .2s}
+.card.A{--c:var(--a);--tint:var(--a-tint)}.card.B{--c:var(--b);--tint:var(--b-tint)}
+.card.on{border-color:var(--c)}
+.card.win{background:var(--tint);border-color:var(--c)}
+.card.lose{opacity:.35;transform:scale(.97)}
+.fill{position:absolute;inset:0 auto 0 0;width:100%;background:var(--tint);transform-origin:left;transform:scaleX(0)}
+.pick{position:absolute;inset:0;width:100%;border:0;background:none;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border-radius:15px}
+.pick .top{display:flex;gap:14px;align-items:center;min-width:0;width:100%;flex:1;min-height:0}
+.pick .art{width:auto;height:min(100%,150px);aspect-ratio:1;border-radius:10px}
+.pick .name{font-size:25px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pick .s{white-space:normal;margin-top:5px;font-size:16px;max-height:3em}
+.pick .do{height:46px;display:flex;align-items:center;color:var(--c);font-weight:700}
+.replay{position:absolute;right:12px;bottom:12px;height:46px;min-width:104px;border-radius:23px;border:0;background:var(--c);color:var(--on);font-weight:700;padding:0 16px;font-variant-numeric:tabular-nums}
+.replay:disabled{background:var(--line);color:var(--soft)}
+/* results */
+.disc{display:block;width:min(76vw,300px);margin:0 auto}
+.disc text{fill:var(--ink);text-anchor:middle}
+.title-in{background:none;border:0;border-bottom:1.5px dashed var(--line);border-radius:0;text-align:center;font-family:"Marker Felt","Bradley Hand","Segoe Print",cursive;font-size:30px;padding:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{margin:auto;border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:18px;width:min(92vw,420px)}
+dialog::backdrop{background:#0009}
+dialog form{display:grid;gap:12px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90vw;width:max-content;font-weight:600;z-index:9}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home">
+  <header><h1>80 minutes.<br>Only your best songs.</h1>
+  <p style="margin-top:8px">Hear 15 seconds of two songs, tap the one you like more, and end up with a mix that fits on a disc.</p></header>
+  <div id="resume" class="panel" hidden><p id="resumeText" style="margin-bottom:10px;color:var(--ink)"></p><button class="btn main" id="resumeBtn">Continue</button></div>
+  <div>
+    <label for="paste">Your songs</label>
+    <textarea id="paste" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Dreams – Fleetwood Mac&#10;Redbone – Childish Gambino&#10;Or paste Apple Music song links"></textarea>
+    <div class="row"><button class="link" id="sample">Try sample songs</button><button class="link" id="fileBtn">Open a file</button><input type="file" id="file" accept=".txt,.csv,.tsv,text/plain,text/csv" hidden></div>
+  </div>
+  <div id="notice" class="note" role="status" hidden></div>
+  <div id="fmtWrap" hidden><label for="fmt">How to read this list</label>
+    <select id="fmt"><option value="auto">Detect automatically</option><option value="ta">Title – Artist</option><option value="at">Artist – Title</option><option value="alt">Title, then artist on the next line</option><option value="t">One title per line</option></select>
+    <p id="peek" style="margin-top:8px;font-size:14px;overflow-wrap:anywhere"></p></div>
+  <details class="panel"><summary>How to copy a playlist</summary>
+    <h3>On iPhone, from screenshots</h3>
+    <ol><li>Open the playlist in Apple Music and take a screenshot.</li><li>In Photos, press and hold on the song names, select them all, then tap Copy.</li><li>Paste here. Repeat for longer playlists.</li></ol>
+    <h3>On a Mac</h3>
+    <ol><li>In Music, open the playlist and choose File, Library, Export Playlist.</li><li>Pick plain text, then open that file here.</li></ol>
+    <h3>Playlist links</h3>
+    <p>Apple doesn't let web pages read the songs behind a playlist link. Links to individual songs and albums do work.</p>
+  </details>
+  <div class="stick"><button class="btn main" id="find" disabled>Find clips</button></div>
+</main>
+
+<main id="check" hidden>
+  <div class="row"><h2 id="checkHead"></h2><button class="link" id="back">Edit list</button></div>
+  <div><div class="bar"><i id="findBar"></i></div><p id="findText" role="status" style="margin-top:8px"></p><button class="link" id="retry" hidden>Try missing songs again</button></div>
+  <fieldset class="seg" id="depth"><legend>How thorough?</legend>
+    <label><input type="radio" name="d" value="2"><span>Quick<small></small></span></label>
+    <label><input type="radio" name="d" value="4" checked><span>Balanced<small></small></span></label>
+    <label><input type="radio" name="d" value="6"><span>Deep<small></small></span></label></fieldset>
+  <ul class="songs" id="list"></ul>
+  <div class="stick"><button class="btn main" id="start" disabled>Start listening</button></div>
+</main>
+
+<main id="battle" hidden>
+  <div class="row"><button class="link" id="undo">Undo</button><span class="num" id="count"></span><button class="link" id="finish">See my mix</button></div>
+  <div class="bar" id="voteBarWrap"><i id="voteBar"></i></div>
+  <div class="card A"><div class="fill"></div><button class="pick"></button><button class="replay"></button></div>
+  <button class="link" id="tie" style="align-self:center">Can't choose</button>
+  <div class="card B"><div class="fill"></div><button class="pick"></button><button class="replay"></button></div>
+</main>
+
+<main id="result" hidden>
+  <div id="disc"></div>
+  <div><label for="mixName" style="position:absolute;clip-path:inset(50%)">Mix name</label><input class="title-in" id="mixName" maxlength="40"></div>
+  <p id="resText" style="text-align:center"></p>
+  <div class="two"><button class="btn main" id="copy">Copy list</button><button class="btn" id="more">Keep voting</button></div>
+  <ul class="songs" id="mix"></ul>
+  <details id="restWrap"><summary id="restHead"></summary><ul class="songs" id="rest"></ul></details>
+  <button class="link" id="restart">Start over with a new playlist</button>
+</main>
+
+<dialog id="edit"><form method="dialog"><h2>Fix this song</h2>
+  <div><label for="eT">Title</label><input id="eT"></div><div><label for="eA">Artist</label><input id="eA"></div>
+  <button class="btn main" value="save">Search again</button><button class="btn" value="remove">Remove from list</button><button class="link" value="cancel">Cancel</button></form></dialog>
+<dialog id="confirm"><form method="dialog"><h2>Start over?</h2><p>This clears your votes and this mix.</p>
+  <button class="btn main" value="yes">Clear and start over</button><button class="link" value="no">Keep my mix</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+const CAP = 80*60, CLIP = 15, GUESS = 210, KEY = "best80.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const mmss = s => { s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const https = u => /^https:\/\//.test(u||"") ? u : "";
+const REGION = (/-([A-Z]{2})\b/.exec(navigator.language||"")||[,"US"])[1].toLowerCase();
+
+let S = {songs:[], votes:[], target:0, pair:null, name:"My best 80", started:false};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function toast(m){ const t=$("toast"); t.textContent=m; t.hidden=false; clearTimeout(toast.x); toast.x=setTimeout(()=>t.hidden=true,2600); }
+function show(id){ for(const m of document.querySelectorAll("main")) m.hidden = m.id!==id; scrollTo(0,0); if(id!=="battle") stopAudio(); }
+
+/* ---------- Reading the pasted list ---------- */
+const toSec = v => { v=String(v||"").trim(); const m=/^(?:(\d+):)?(\d{1,2}):(\d{2})$/.exec(v);
+  if(m) return (+m[1]||0)*3600+(+m[2])*60+(+m[3]);
+  return /^\d{2,4}$/.test(v) ? +v : /^\d{5,7}$/.test(v) ? Math.round(v/1000) : 0; };
+function splitCsv(text, sep){
+  if(sep==="\t") return text.split("\n").map(l=>l.split("\t").map(c=>c.trim()));
+  const rows=[[]]; let c="", q=false;
+  for(let i=0;i<text.length;i++){ const ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){c+='"';i++;} else q=false; } else c+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===sep){ rows.at(-1).push(c.trim()); c=""; }
+    else if(ch==="\n"){ rows.at(-1).push(c.trim()); c=""; rows.push([]); }
+    else c+=ch; }
+  rows.at(-1).push(c.trim()); return rows;
+}
+function parse(raw, fmt="auto"){
+  const text = raw.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").replace(/\u00a0/g," ").trim();
+  const out=[], res={songs:out, playlist:false, albums:[], loose:false};
+  const seen=new Set(), add=(title,artist,dur,appleId,country)=>{
+    title=(title||"").trim().replace(/^[“"](.*)[”"]$/,"$1"); artist=(artist||"").trim();
+    if(!title && !appleId) return;
+    const k=appleId||(title+"|"+artist).toLowerCase(); if(seen.has(k)) return; seen.add(k);
+    out.push({title,artist,dur:dur||0,appleId:appleId||"",country:country||""}); };
+  // links
+  const rest = text.replace(/https?:\/\/\S+/g, u => {
+    let url; try{ url=new URL(u.replace(/[),.>\]]+$/,"")); }catch(e){ return ""; }
+    if(!/(^|\.)(music|itunes)\.apple\.com$/.test(url.hostname)) return "";
+    const cc=(/^\/([a-z]{2})\//.exec(url.pathname)||[,""])[1], id=(/\/(?:id)?(\d+)\/?$/.exec(url.pathname)||[])[1], i=url.searchParams.get("i");
+    if(/\/playlist\//.test(url.pathname)) res.playlist=true;
+    else if(/^\d+$/.test(i||"")) add("","",0,i,cc);
+    else if(id && /\/song\//.test(url.pathname)) add("","",0,id,cc);
+    else if(id && /\/album\//.test(url.pathname)) res.albums.push({id,cc});
+    return ""; });
+  const lines = rest.split("\n").filter(l=>l.trim());
+  if(!lines.length) return res;
+  // tables: Music's exported text file, rows copied from Music, or CSV
+  const head=lines[0].toLowerCase(), tab=lines[0].includes("\t");
+  const csv=!tab && /[,;]/.test(head) && /(title|track|song|name)/.test(head) && /artist/.test(head);
+  if(tab||csv){
+    const rows=splitCsv(lines.join("\n"), tab?"\t":(head.split(";").length>head.split(",").length?";":","));
+    const h=rows[0].map(c=>c.toLowerCase()), find=re=>h.findIndex(c=>re.test(c));
+    let t=find(/^(name|title|song|track|(track|song) ?(name|title))$/), a=find(/^(artist|artists|(track )?artist ?name(\(s\))?|artist\(s\))$/), d=find(/^(time|total time|duration.*|length)$/);
+    if(t>=0 && a>=0) rows.shift();
+    else { const r=rows[0]; d=r.findIndex(c=>/^\d+:\d\d$/.test(c));
+      const w=r.map((c,i)=>i).filter(i=>i!==d && r[i] && !/^\d+$/.test(r[i])); t=w[0]??0; a=w[1]??-1; }
+    rows.forEach(r=>add(r[t], a>=0?r[a]:"", d>=0?toSec(r[d]):0)); return res;
+  }
+  const clean=lines.map(l=>l.trim().replace(/^(\d{1,3}[.)]|[•*·-])\s+/,"")).filter(l=>!/^(E|[.…•·\s]+|\d+|\d{1,2}:\d{2}|🅴)$/.test(l));
+  const sep=/\s+[–—-]\s+|\s+by\s+(?=\S)/;
+  const withSep=clean.filter(l=>sep.test(l)).length;
+  res.loose=true;
+  if(fmt==="auto") fmt = withSep>=clean.length*.4 ? "ta" : clean.length>=4 && clean.length%2===0 ? "alt" : "t";
+  if(fmt==="alt") for(let i=0;i<clean.length;i+=2) add(clean[i], clean[i+1]);
+  else clean.forEach(l=>{ let dur=0; l=l.replace(/\s*[([]?(\d{1,2}:\d{2})[)\]]?$/,(m,x)=>{dur=toSec(x);return "";});
+    const p=fmt==="t"?[l]:l.split(sep);
+    if(p.length<2) add(l,"",dur);
+    else if(fmt==="at") add(p.slice(1).join(" - "),p[0],dur);
+    else add(p.slice(0,-1).join(" - "),p.at(-1),dur); });
+  return res;
+}
+
+/* ---------- Finding clips: Deezer first, Apple as backup ---------- */
+let cbN=0;
+function jsonp(url){ return new Promise((ok,no)=>{
+  const cb="b80cb"+(++cbN), s=document.createElement("script");
+  const done=(f,v)=>{ clearTimeout(t); s.remove(); window[cb]=()=>{}; f(v); };
+  const t=setTimeout(()=>done(no,Error("timeout")),9000);
+  window[cb]=v=>done(ok,v); s.onerror=()=>done(no,Error("network"));
+  s.src=url+(url.includes("?")?"&":"?")+"callback="+cb; document.head.append(s); }); }
+const src={dz:{fails:0,gap:130,next:0}, it:{fails:0,gap:3200,next:0}};
+async function call(k,url){
+  const q=src[k]; if(q.fails>=4) throw Error("down");
+  const at=Math.max(Date.now(),q.next); q.next=at+q.gap; await wait(at-Date.now());
+  if(q.fails>=4) throw Error("down");
+  try{ const r=await jsonp(url); q.fails=0; return r; }catch(e){ q.fails++; throw e; } }
+// Apple turns requests away when they come too fast, so ease off and try once more
+async function callIt(url){ try{ return await call("it",url); }catch(e){ if(e.message==="down") throw e; src.it.next=Math.max(src.it.next,Date.now()+7000); return call("it",url); } }
+const itUrl=(path,p)=>"https://itunes.apple.com/"+path+"?"+new URLSearchParams(p);
+const dzUrl=(path,p={})=>"https://api.deezer.com/"+path+"?"+new URLSearchParams({...p,output:"jsonp"});
+const fromIt=r=>({title:r.trackName,artist:r.artistName,dur:Math.round((r.trackTimeMillis||0)/1000),art:https((r.artworkUrl100||"").replace("100x100","300x300")),clip:https(r.previewUrl),link:https(r.trackViewUrl),from:"it"});
+const fromDz=r=>({title:r.title,artist:r.artist?.name||"",dur:+r.duration||0,art:https(r.album?.cover_medium),clip:https(r.preview),link:"",from:"dz",dzId:r.id,at:Date.now()});
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/['’]/g,"");
+const trim=s=>(s||"").replace(/\s*[([](feat|ft|with|prod|remaster|from)[^)\]]*[)\]]/gi,"").replace(/\s+-\s+.*remaster.*$/i,"").trim();
+const words=s=>norm(trim(s)).match(/[\p{L}\p{N}]+/gu)||[];
+function like(a,b){ const x=words(a),y=words(b); if(!x.length||!y.length) return 0; const Y=new Set(y); const n=new Set(x.filter(w=>Y.has(w))).size; return 2*n/(new Set(x).size+Y.size); }
+const ODD=/karaoke|tribute|cover|live|remix|instrumental|sped up|slowed|acoustic|lullaby|8.?bit/g;
+function score(song,c){
+  const inArtist=(a,b)=>{ const B=new Set(words(b)), w=words(a); return w.length? w.filter(x=>B.has(x)).length/w.length:0; };
+  const two=(t,a)=>.6*like(t,c.title)+.4*Math.max(like(a,c.artist), .9*inArtist(c.artist,a));
+  if(song.artist&&!Math.max(inArtist(c.artist,song.artist),like(song.artist,c.artist),inArtist(c.artist,song.title))) return 0;
+  let s=song.artist?Math.max(two(song.title,song.artist),two(song.artist,song.title)-.02):like(song.title,c.title);
+  const want=norm(song.title+" "+song.artist);
+  for(const w of new Set(norm(c.title+" "+c.artist).match(ODD)||[])) if(!want.includes(w)) s-=.2;
+  if(song.dur&&c.dur) s+=Math.abs(song.dur-c.dur)<5?.08:Math.abs(song.dur-c.dur)>45?-.1:0;
+  return s; }
+function best(song,list){ let b=null,bs=.58; for(const c of list){ const s=score(song,c)+(c.clip?.03:-.15); if(s>bs+.001){b=c;bs=s;} } return b; }
+async function lookup(song){
+  const q=trim(song.title)+" "+song.artist; let found=null, reached=false;
+  try{ const r=await call("dz",dzUrl("search",{q:q.trim(),limit:12}));
+    if(r.error) throw Error("quota"); reached=true; found=best(song,(r.data||[]).map(fromDz)); }catch(e){}
+  // Never send media=music here: Apple then redirects iPhones to the Music app instead of answering.
+  if(!found?.clip) try{ const r=await callIt(itUrl("search",{term:q.trim(),entity:"song",limit:50,country:song.country||REGION}));
+    reached=true; const f=best(song,(r.results||[]).filter(x=>x.trackName).map(fromIt)); if(f?.clip||!found) found=f||found; }catch(e){}
+  apply(song,found); song.unreached=!found&&!reached; }
+function apply(song,f){ if(f){ const d=song.dur||f.dur; Object.assign(song,f,{dur:d}); } song.state=song.clip?"ok":"none"; }
+
+let job=0;
+async function findAll(){
+  const me=++job; src.dz.fails=src.it.fails=0;
+  // links: Apple answers up to 200 ids in one call
+  const byCc={}; S.songs.filter(s=>s.appleId&&s.state==="wait").forEach(s=>(byCc[s.country||REGION]??=[]).push(s));
+  for(const cc in byCc) for(let i=0;i<byCc[cc].length;i+=100){ const part=byCc[cc].slice(i,i+100);
+    let map=null; try{ const r=await callIt(itUrl("lookup",{id:part.map(s=>s.appleId).join(","),country:cc})); map=new Map(r.results.map(x=>[String(x.trackId),x])); }catch(e){}
+    if(me!==job) return;
+    part.forEach(s=>{ const x=map?.get(s.appleId); if(!x){ s.unreached=!map; if(!s.title) s.title="Apple Music song "+s.appleId; } apply(s,x&&fromIt(x)); }); tick(); }
+  const todo=S.songs.filter(s=>s.state==="wait"); let n=0;
+  await Promise.all(Array.from({length:4},async()=>{ while(n<todo.length&&me===job){ const s=todo[n++]; await lookup(s); if(me!==job) return; tick(); } }));
+}
+function tick(){ save(); if(!$("check").hidden) drawCheck(); }
+
+/* ---------- Ranking (Bradley-Terry with a prior) ---------- */
+const live=()=>S.songs.filter(s=>!s.cut);
+function rank(){
+  const R=S.songs.map(()=>0), I=S.songs.map(()=>0), idx=new Map(S.songs.map((s,i)=>[s.id,i])), G=S.songs.map(()=>[]);
+  for(const v of S.votes){ const a=idx.get(v.a),b=idx.get(v.b); if(a==null||b==null) continue; G[a].push([b,v.r]); G[b].push([a,1-v.r]); }
+  for(let k=0;k<40;k++) for(let i=0;i<R.length;i++){ let g=-R[i]/2, h=.5;
+    for(const [j,r] of G[i]){ const p=1/(1+Math.exp(R[j]-R[i])); g+=r-p; h+=p*(1-p); } R[i]+=g/h; I[i]=h; }
+  S.songs.forEach((s,i)=>{ s.r=R[i]; s.sd=1/Math.sqrt(I[i]); s.n=G[i].length; });
+  return live().sort((a,b)=>b.r-a.r||S.songs.indexOf(a)-S.songs.indexOf(b)); }
+const len=s=>s.dur||GUESS;
+function pickMix(){ const inn=[],out=[]; let left=CAP;
+  for(const s of rank()){ if(len(s)<=left){ inn.push(s); left-=len(s); } else out.push(s); }
+  return {inn,out,total:CAP-left}; }
+function nextPair(){
+  const {inn,out}=pickMix(), pool=live().filter(s=>s.state!=="wait"); if(pool.length<2) return null;
+  const line=out.length&&inn.length?(inn.at(-1).r+out[0].r)/2:0;
+  const last=S.votes.at(-1), recent=new Set(last?[last.a,last.b]:[]);
+  const low=Math.min(...pool.map(s=>s.n)), met=new Set(S.votes.map(v=>[v.a,v.b].sort().join()));
+  // Everyone gets heard evenly at first; then songs near the 80-minute line get extra battles.
+  const need=s=>-(s.n-low)*(low<2?3:1)+(out.length?1.6*Math.exp(-(((s.r-line)/s.sd)**2)):0)+Math.random()*.6-(recent.has(s.id)?4:0);
+  const a=pool.map(s=>[need(s),s]).sort((x,y)=>y[0]-x[0])[0][1];
+  const cost=s=>Math.abs(s.r-a.r)+.5*(s.n-low)+Math.random()*.3+(recent.has(s.id)?2:0)+(met.has([a.id,s.id].sort().join())?5:0);
+  const b=pool.filter(s=>s!==a).map(s=>[cost(s),s]).sort((x,y)=>x[0]-y[0])[0][1];
+  return Math.random()<.5?[a.id,b.id]:[b.id,a.id]; }
+
+/* ---------- Audio: two reusable players, unlocked by the first tap ---------- */
+const P=[new Audio(),new Audio()]; P.forEach(p=>{p.preload="auto";p.setAttribute("playsinline","");});
+const SILENT="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+let unlocked=false, token=0, now=-1, chain=false, ready=[null,null], heard=[false,false], retried=[false,false], loading=false;
+function unlock(){ if(unlocked) return; unlocked=true; P.forEach(p=>{ p.src=SILENT; p.play().catch(()=>{}); }); }
+function stopAudio(){ token++; now=-1; chain=false; loading=false; P.forEach(p=>p.pause()); }
+async function fresh(s,force){ if(s.from==="dz"&&s.dzId&&(force||Date.now()-s.at>8*60e3)){ // Deezer clip addresses expire
+    try{ const r=await call("dz",dzUrl("track/"+s.dzId)); if(https(r.preview)){ s.clip=r.preview; s.at=Date.now(); } }catch(e){} } return s.clip; }
+function load(i,force){ const s=side(i), t=token; ready[i]=s.clip?fresh(s,force).then(u=>{ if(t===token){ P[i].src=u; P[i].load(); } }):null; }
+async function play(i,auto){
+  const s=side(i); if(!s) return;
+  P[1-i].pause(); chain=!!auto; now=i; loading=true; drawPlay();
+  if(!s.clip){ now=-1; loading=false; drawPlay(); if(auto&&i===0) play(1,true); return; }
+  const t=token; await ready[i]; if(t!==token||now!==i) return;
+  try{ if(P[i].readyState) P[i].currentTime=0; await P[i].play(); }
+  catch(e){ if(t===token&&now===i&&e.name==="NotAllowedError"){ now=-1; loading=false; drawPlay(); } } }
+function clipDone(i){ if(now!==i) return; P[i].pause(); heard[i]=true; now=-1; const c=chain; drawPlay(); if(c&&i===0) play(1,true); }
+P.forEach((p,i)=>{
+  p.addEventListener("playing",()=>{ if(now===i){loading=false;drawPlay();} });
+  p.addEventListener("waiting",()=>{ if(now===i){loading=true;drawPlay();} });
+  p.addEventListener("timeupdate",()=>{ if(now===i){ if(p.currentTime>=CLIP) clipDone(i); else drawPlay(); } });
+  p.addEventListener("ended",()=>{ if(!p.src.startsWith("data:")) clipDone(i); });
+  p.addEventListener("error",()=>{ if(!S.pair||p.src.startsWith("data:")||$("battle").hidden) return;
+    if(!retried[i]){ retried[i]=true; load(i,true); if(now===i) play(i,chain); }
+    else { ready[i]="bad"; if(now===i){ const c=chain; now=-1; if(c&&i===0) play(1,true); } drawPlay(); } }); });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden&&now>=0){ P[now].pause(); now=-1; chain=false; drawPlay(); } });
+
+/* ---------- Battle ---------- */
+const cards=[...document.querySelectorAll(".card")], byId=id=>S.songs.find(s=>s.id===id), side=i=>S.pair&&byId(S.pair[i]);
+let busy=false;
+function battle(){
+  if(!S.pair||!side(0)||!side(1)||side(0).cut||side(1).cut) S.pair=nextPair();
+  if(!S.pair){ results(); return; }
+  save(); if($("battle").hidden) show("battle");
+  stopAudio(); busy=false; heard=[false,false]; retried=[false,false]; ready=[null,null];
+  cards.forEach((c,i)=>{ const s=side(i); c.classList.remove("win","lose");
+    const b=c.querySelector(".pick"); b.setAttribute("aria-label",`Pick ${s.title} by ${s.artist||"unknown artist"}`);
+    b.innerHTML=`<span class="top">${s.art?`<img class="art" alt="" src="${esc(s.art)}">`:""}<span class="grow"><span class="disp name">${esc(s.title)}</span><span class="s">${esc(s.artist)}</span></span></span><span class="do">Tap to pick</span>`;
+    load(i); });
+  const n=S.votes.length; $("count").textContent=n<S.target?`${n+1} of ${S.target}`:`${n} votes`;
+  $("voteBar").style.width=Math.min(100,n/S.target*100)+"%"; $("undo").disabled=!n;
+  play(0,true); }
+function drawPlay(){ cards.forEach((c,i)=>{ const s=side(i); if(!s) return; const b=c.querySelector(".replay"), on=now===i, t=on&&!loading?Math.min(CLIP,P[i].currentTime):0;
+  c.classList.toggle("on",on); const bad=!s.clip||ready[i]==="bad"; b.disabled=bad;
+  b.textContent=bad?"No clip":on?(loading?"Loading":"0:"+String(Math.max(0,Math.ceil(CLIP-t))).padStart(2,"0")):heard[i]?"Replay":"Play";
+  b.setAttribute("aria-label",bad?"No clip available":(on?"Stop ":"Play ")+s.title);
+  c.querySelector(".fill").style.transform=`scaleX(${on?t/CLIP:0})`; }); }
+function vote(r){ if(busy||!S.pair) return; busy=true; unlock(); const [a,b]=S.pair; stopAudio(); drawPlay();
+  S.votes.push({a,b,r}); S.pair=null; save();
+  if(r!==.5){ cards[r?0:1].classList.add("win"); cards[r?1:0].classList.add("lose"); }
+  setTimeout(()=>{ if($("battle").hidden){busy=false;return;} S.votes.length===S.target?results():battle(); }, r===.5?80:260); }
+cards.forEach((c,i)=>{ c.querySelector(".pick").onclick=()=>vote(i?0:1);
+  c.querySelector(".replay").onclick=()=>{ if(busy) return; unlock(); if(now===i){ P[i].pause(); now=-1; chain=false; drawPlay(); } else play(i,false); }; });
+$("tie").onclick=()=>vote(.5);
+$("undo").onclick=()=>{ if(busy) return; const v=S.votes.pop(); if(v){ S.pair=[v.a,v.b]; battle(); } };
+$("finish").onclick=()=>{ if(!busy) results(); };
+
+/* ---------- Check screen ---------- */
+const plan=k=>Math.ceil(live().length*k/2);
+function drawCheck(){
+  const n=S.songs.length, done=S.songs.filter(s=>s.state!=="wait").length, miss=S.songs.filter(s=>s.state==="none").length, ok=done-miss;
+  $("checkHead").textContent=n+(n===1?" song":" songs"); $("findBar").style.width=(n?done/n*100:0)+"%";
+  $("retry").hidden=done<n||!S.songs.some(s=>s.unreached);
+  const lost=S.songs.some(s=>s.unreached), total=S.songs.reduce((a,s)=>a+len(s),0);
+  $("findText").textContent = done<n?`Finding clips, ${done} of ${n}. You can start before it finishes.`
+    : lost&&!ok?"Couldn't reach the music catalogs. Check your connection and turn off any content blocker, then try again."
+    : (miss?`${ok} clips found, ${miss} missing. Tap a song to fix it, or vote on it from memory.`:"Every song has a clip.")
+      + (total<=CAP?" Everything already fits in 80 minutes, so voting will just set the order.":"");
+  document.querySelectorAll("#depth small").forEach((el,i)=>{ const v=plan([2,4,6][i]); el.textContent=`${v} votes, up to ${Math.max(1,Math.round(v/2))} min`; });
+  $("start").disabled=ok<2;
+  $("list").innerHTML=S.songs.map(s=>`<li>${s.art?`<img class="art" loading="lazy" alt="" src="${esc(s.art)}">`:`<span class="art"></span>`}<span class="grow"><span class="t">${esc(s.title||"Apple Music link")}</span><span class="s ${s.state==="none"?"warn":""}">${s.state==="wait"?"Looking…":s.state==="none"?"No clip found":esc(s.artist)}</span></span><span class="num">${s.dur?mmss(s.dur):""}</span><button class="ico" data-id="${s.id}" aria-label="Fix ${esc(s.title)}">✎</button></li>`).join(""); }
+$("list").onclick=e=>{ const li=e.target.closest("li"); if(!li) return; const s=byId(+li.querySelector("button").dataset.id); if(!s||s.state==="wait") return;
+  $("eT").value=s.title; $("eA").value=s.artist; const d=$("edit"); d.returnValue="cancel"; d.showModal();
+  d.onclose=async()=>{ if(d.returnValue==="remove"){ S.songs=S.songs.filter(x=>x!==s); tick(); }
+    else if(d.returnValue==="save"&&$("eT").value.trim()){ Object.assign(s,{title:$("eT").value.trim(),artist:$("eA").value.trim(),appleId:"",art:"",clip:"",dur:0,link:"",state:"wait"}); src.dz.fails=src.it.fails=0; drawCheck(); await lookup(s); tick(); } }; };
+$("start").onclick=()=>{ unlock(); S.target=plan(+document.querySelector("#depth input:checked").value); S.started=true; S.votes=[]; S.pair=null; battle(); };
+$("retry").onclick=()=>{ S.songs.forEach(s=>{ if(s.unreached){ s.state="wait"; s.unreached=false; } }); drawCheck(); findAll(); };
+$("back").onclick=()=>{ job++; show("home"); drawHome(); };
+
+/* ---------- Results ---------- */
+function drawDisc(m){ const R=118,C=2*Math.PI*R; let at=0;
+  const seg=m.inn.map((s,i)=>{ const L=len(s)/CAP*C, d=`<circle cx="150" cy="150" r="${R}" fill="none" stroke="var(--${i%2?"b":"a"})" stroke-width="42" stroke-dasharray="${Math.max(.5,L-2)} ${C}" stroke-dashoffset="${-at}"/>`; at+=L; return d; }).join("");
+  $("disc").innerHTML=`<svg class="disc" viewBox="0 0 300 300" role="img" aria-label="${mmss(m.total)} of 80 minutes used"><circle cx="150" cy="150" r="146" fill="var(--paper)"/><circle cx="150" cy="150" r="${R}" fill="none" stroke="var(--line)" stroke-width="42"/><g transform="rotate(-90 150 150)">${seg}</g><text x="150" y="158" font-size="46" font-weight="700" style="font-variant-numeric:tabular-nums">${mmss(m.total)}</text><text x="150" y="182" font-size="15">of 80:00</text></svg>`; }
+const link=s=>s.link||`https://music.apple.com/${REGION}/search?term=${encodeURIComponent(s.title+" "+s.artist)}`;
+const li=(s,n,act)=>`<li>${n?`<span class="num" style="width:20px">${n}</span>`:""}<a class="grow" href="${esc(link(s))}" target="_blank" rel="noopener"><span class="t">${esc(s.title)}</span><span class="s">${esc(s.artist)}</span></a><span class="num">${s.dur?mmss(s.dur):"~"+mmss(GUESS)}</span><button class="ico" data-id="${s.id}" aria-label="${act==="cut"?"Leave out":"Bring back"} ${esc(s.title)}">${act==="cut"?"×":act==="back"?"+":""}</button></li>`;
+function results(){
+  const m=pickMix(), cut=S.songs.filter(s=>s.cut); show("result"); save(); drawDisc(m); $("mixName").value=S.name;
+  const g=m.inn.filter(s=>!s.dur).length;
+  $("resText").textContent=`Your top ${m.inn.length} from ${S.songs.length} songs, after ${S.votes.length} ${S.votes.length===1?"vote":"votes"}.`+(S.votes.length<S.target?" A few more votes will sharpen it.":"")+(g?` ${g} marked ~ ${g===1?"has a guessed length":"have guessed lengths"}.`:"");
+  $("mix").innerHTML=m.inn.map((s,i)=>li(s,i+1,"cut")).join("");
+  $("restWrap").hidden=!(m.out.length+cut.length); $("restHead").textContent=`Didn't make it (${m.out.length+cut.length})`;
+  $("rest").innerHTML=m.out.map(s=>li(s,0,"").replace(/<button.*?<\/button>/,"")).join("")+cut.map(s=>li(s,0,"back")).join(""); }
+$("result").addEventListener("click",e=>{ const b=e.target.closest("button[data-id]"); if(!b) return; const s=byId(+b.dataset.id), y=scrollY; s.cut=!s.cut; if(S.pair?.includes(s.id)) S.pair=null; results(); scrollTo(0,y);
+  toast(s.cut?"Left out. The next best songs that fit moved up.":"Back in the running."); });
+$("mixName").oninput=e=>{ S.name=e.target.value; save(); };
+$("copy").onclick=async()=>{ const text=pickMix().inn.map(s=>s.title+(s.artist?" – "+s.artist:"")).join("\n"); let ok=false;
+  try{ await navigator.clipboard.writeText(text); ok=true; }catch(e){ const t=document.createElement("textarea"); t.value=text; t.style.cssText="position:fixed;top:0;opacity:0"; document.body.append(t); t.select(); try{ ok=document.execCommand("copy"); }catch(_){} t.remove(); }
+  toast(ok?"List copied":"Copying was blocked by the browser"); };
+$("more").onclick=()=>{ if(live().length<2) return toast("You need at least two songs to vote"); unlock(); if(S.votes.length>=S.target) S.target=S.votes.length+Math.max(5,Math.ceil(live().length/2)); battle(); };
+$("restart").onclick=()=>{ const d=$("confirm"); d.returnValue="no"; d.showModal(); d.onclose=()=>{ if(d.returnValue!=="yes") return; job++; S={songs:[],votes:[],target:0,pair:null,name:"My best 80",started:false}; save(); $("paste").value=""; show("home"); drawHome(); }; };
+
+/* ---------- Home ---------- */
+function drawHome(){
+  const p=parse($("paste").value,$("fmt").value), n=p.songs.length+p.albums.length, note=$("notice");
+  $("find").disabled=!n; $("find").textContent=p.albums.length?"Find clips":p.songs.length?`Find clips for ${p.songs.length} ${p.songs.length===1?"song":"songs"}`:"Find clips";
+  note.hidden=!p.playlist; note.textContent=p.playlist?"That's a playlist link, and Apple doesn't let web pages read the songs inside one. "+(n?"I'll use the other songs you pasted.":"Copy the song names instead. The steps are just below."):"";
+  if(p.playlist&&!n){ document.querySelector("#home details").open=true; $("paste").blur(); note.scrollIntoView({block:"start"}); }
+  $("fmtWrap").hidden=!p.loose; const f=p.songs.find(s=>s.title);
+  $("peek").textContent=f?`First song: “${f.title}”${f.artist?" by "+f.artist:", no artist"}`:"";
+  $("resume").hidden=!S.started; if(S.started) $("resumeText").textContent=`You have ${S.songs.length} songs and ${S.votes.length} ${S.votes.length===1?"vote":"votes"} saved.`; }
+$("paste").oninput=$("fmt").onchange=drawHome;
+$("fileBtn").onclick=()=>$("file").click();
+$("file").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const b=new Uint8Array(await f.arrayBuffer());
+  const enc=b[0]===255&&b[1]===254?"utf-16le":b[0]===254&&b[1]===255?"utf-16be":b[1]===0?"utf-16le":"utf-8"; // Music exports UTF-16
+  $("paste").value=new TextDecoder(enc).decode(b); e.target.value=""; drawHome(); };
+$("sample").onclick=()=>{ $("fmt").value="ta"; $("paste").value=`Dreams – Fleetwood Mac
+Redbone – Childish Gambino
+Superstition – Stevie Wonder
+Mr. Brightside – The Killers
+Running Up That Hill – Kate Bush
+Hey Ya! – Outkast
+Bohemian Rhapsody – Queen
+Blinding Lights – The Weeknd
+Africa – Toto
+Dancing Queen – ABBA
+Smells Like Teen Spirit – Nirvana
+Billie Jean – Michael Jackson
+Rolling in the Deep – Adele
+September – Earth, Wind & Fire
+Hotel California – Eagles
+Midnight City – M83
+Get Lucky – Daft Punk
+Purple Rain – Prince
+Electric Feel – MGMT
+No Scrubs – TLC
+Take On Me – a-ha
+Wonderwall – Oasis
+Crazy in Love – Beyoncé
+Heroes – David Bowie
+Paper Planes – M.I.A.
+Karma Police – Radiohead
+Levitating – Dua Lipa
+Go Your Own Way – Fleetwood Mac`; drawHome(); };
+$("resumeBtn").onclick=()=>{ unlock(); if(S.songs.some(s=>s.state==="wait")) findAll(); S.votes.length>=S.target?results():battle(); };
+$("find").onclick=async()=>{
+  const p=parse($("paste").value,$("fmt").value); $("find").disabled=true; $("find").textContent="Finding clips…";
+  for(const a of p.albums){ try{ src.it.fails=0; const r=await callIt(itUrl("lookup",{id:a.id,entity:"song",country:a.cc||REGION,limit:200})); r.results.filter(x=>x.wrapperType==="track").forEach(x=>p.songs.some(s=>s.appleId===String(x.trackId))||p.songs.push({...fromIt(x),appleId:String(x.trackId),state:x.previewUrl?"ok":"none"})); }catch(e){ toast("Couldn't open an album link"); } }
+  if(!p.songs.length) return drawHome();
+  S={songs:p.songs.map((s,i)=>({state:"wait",...s,id:i+1})),votes:[],target:0,pair:null,name:"My best 80",started:false};
+  show("check"); tick(); findAll(); };
+
+try{ const o=JSON.parse(localStorage.getItem(KEY)); if(o&&Array.isArray(o.songs)&&Array.isArray(o.votes)) S=o; }catch(e){}
+drawHome();
+</script>
+</body>
+</html>
